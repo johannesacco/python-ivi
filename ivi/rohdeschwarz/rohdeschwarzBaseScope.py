@@ -1021,7 +1021,7 @@ class rohdeschwarzBaseScope(scpi.common.IdnCommand, scpi.common.ErrorQuery, scpi
         value = float(value)
         if not self._driver_operation_simulate:
             if index < self._analog_channel_count:
-                if value > self._channel_range[index]:
+                if abs(value - self._get_channel_offset(index)) > self._channel_range[index]/2:
                     raise ivi.OutOfRangeException("Trigger level cannot be outside vertical range")
                 self._write("trigger:a:level%d %e" % (index+1, value))
             else:
